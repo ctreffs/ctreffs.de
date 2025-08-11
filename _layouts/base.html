@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+<html lang="{{ page.lang | default: site.lang | default: "de" }}">
+
+  <head>
+  <title>{{ site.title }}</title>
+      <link rel="stylesheet" href="{{ "/assets/css/fa-free.min.css" | relative_url }}">
+      <link rel="stylesheet" href="{{ "/assets/css/style.css" | relative_url }}">
+  </head>
+  <body>
+        {{ content }}
+  </body>
+  <script src="{{ "/assets/js/bootstrap/bootstrap.min.js" | relative_url }}"></script>
+</html>
