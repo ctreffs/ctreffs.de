@@ -7,16 +7,17 @@
 // Default variable overrides
 
 /* Color Theme Swatches in HSLA */
-/* https://color.adobe.com/Daily-Grind-Plymouth-Dark-color-theme-090abd25-b9c8-4c93-b3d1-c0d0d99468cf */
-$Daily-Grind-Plymouth-Dark-1-hsla: hsla(351, 83, 21, 1);
-$Daily-Grind-Plymouth-Dark-2-hsla: hsla(66, 9, 61, 1);
-$Daily-Grind-Plymouth-Dark-3-hsla: hsla(40, 8, 13, 1);
-$Daily-Grind-Plymouth-Dark-4-hsla: hsla(33, 19, 29, 1);
-$Daily-Grind-Plymouth-Dark-5-hsla: #0c0a09;
+/* https://color.adobe.com/ctreffs.de-color-theme-a7d778dd-f27e-4995-9520-dda759892e62/ */
 
-$body-color-dark: $Daily-Grind-Plymouth-Dark-2-hsla;
-$body-bg-dark: $Daily-Grind-Plymouth-Dark-5-hsla;
-$primary: $Daily-Grind-Plymouth-Dark-1-hsla;
+$body-bg:    #141d26;
+$body-color: #ffffff;
+
+$primary:           #1DA1F2;
+$secondary:         #8899a6;
+$link-color:              #17a2b8; //#1DA1F2; 
+$link-decoration:           none;
+$link-hover-color:          darken($link-color, 20%);
+$link-hover-decoration:     none;
 
 // TODO: font-family: "Gotham Book", "Avenir Next", "Helvetica Neue", Arial, sans-serif;
 

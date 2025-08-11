@@ -21,6 +21,9 @@
 title: Christian Treffs
 email: webmaster@ctreffs.de
 language: de
+timezone: Europe/Berlin
+encoding: utf-8
+
 description: >- # this means to ignore newlines until "baseurl:"
   Write an awesome description for your new site here. You can edit this
   line in _config.yml. It will appear in your document head meta (for
@@ -33,6 +36,8 @@ github_username:  ctreffs
 # Build settings
 plugins:
   - jekyll-feed
+
+profile_picture: https://secure.gravatar.com/avatar/6019de0fa6a933ee5282e1d623afd991?s=400
 
 # Exclude from processing.
 # The following items will not be processed, by default.
