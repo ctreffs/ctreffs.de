@@ -1,6 +1,5 @@
 _keep_local
 _site
-.bundle
 .DS_Store
 .jekyll-cache
 .jekyll-metadata
