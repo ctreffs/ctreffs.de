@@ -36,8 +36,9 @@ jobs:
           make doctor
       - name: Build
         run: |
-          JSON_STRING='{"job":"'"$GITHUB_JOB"'","ref":"'"$GITHUB_REF"'","run_id":"'"$GITHUB_RUN_ID"'","sha":"'"$GITHUB_SHA"'","runner_name":"'"$RUNNER_NAME"'","date":"'"$(date +'%Y-%m-%dT%H:%M:%S')"'"}'
-          echo $JSON_STRING | jq > .build_info
+          # rendered as an HTML comment by _layouts/base.html; ref is the tag name on release builds
+          jq -n --arg ref "$GITHUB_REF_NAME" --arg type "$GITHUB_REF_TYPE" --arg sha "$GITHUB_SHA" --arg run "$GITHUB_RUN_ID" \
+            '{ref: $ref, ref_type: $type, sha: $sha, run_id: $run}' > _data/build.json
           make build
           # remove posts folder
           rm -rdf _site/posts

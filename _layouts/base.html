@@ -10,4 +10,6 @@
         {{ content }}
   </body>
   <script src="{{ "/assets/js/bootstrap/bootstrap.min.js" | relative_url }}"></script>
+{%- assign build = site.data.build %}
+<!-- Last generated: {{ site.time | date: "%Y-%m-%d %H:%M:%S %Z" }}{% if build %} | {% if build.ref_type == "tag" %}release {{ build.ref }}{% else %}{{ build.ref }}{% endif %} @ {{ build.sha | slice: 0, 7 }} (run {{ build.run_id }}){% endif %} -->
 </html>
