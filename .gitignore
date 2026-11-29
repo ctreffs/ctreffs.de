@@ -8,3 +8,6 @@ _site
 Gemfile.lock
 vendor
 Icon.*
+
+# graft's local graph cache — regenerable, not committed (run `graft build`).
+/graft/
