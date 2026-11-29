@@ -151,11 +151,9 @@ PLATFORMS
 DEPENDENCIES
   bootstrap (~> 5.3)
   html-proofer (~> 5)
-  http_parser.rb (~> 0.8.0)
   jekyll (~> 4.4.1)
   jekyll-feed (~> 0.12)
   jekyll-sitemap (~> 1.4)
-  logger
 
 BUNDLED WITH
   4.1.1

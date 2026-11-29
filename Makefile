@@ -59,4 +59,9 @@ doctor: set-local-path
 
 .PHONY: check
 check: install
+	bundle exec htmlproofer --disable-external ./_site
+
+# External links are flaky (rate limits); run on demand, not in CI.
+.PHONY: check-links
+check-links: install
 	bundle exec htmlproofer --enforce_https --ignore-status-codes "301,403,405,429" ./_site

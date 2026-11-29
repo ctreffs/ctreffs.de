@@ -16,15 +16,21 @@ on:
     types: [published]
   workflow_dispatch:
 
+permissions:
+  contents: read
+
+env:
+  BUNDLE_WITHOUT: development # bootstrap gem is only needed for `make setup-bootstrap`
+
 jobs:
   build:
     runs-on: ubuntu-latest
 
     steps:
       - name: Checkout
-        uses: actions/checkout@v7
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - name: Setup env
-        uses: ruby/setup-ruby@v1.345.0
+        uses: ruby/setup-ruby@145243922b4465b78e04dd66294782c7de45901f # v1.345.0
         with:
           bundler-cache: true
       - name: Bundle install
@@ -41,7 +47,7 @@ jobs:
             '{ref: $ref, ref_type: $type, sha: $sha, run_id: $run}' > _data/build.json
           make build
       - name: Upload a Build Artifact
-        uses: actions/upload-artifact@v7
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: ctreffs.de
           path: _site
@@ -52,7 +58,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout ruby version
-        uses: actions/checkout@v7
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           fetch-depth: 1
           sparse-checkout: |
@@ -61,7 +67,7 @@ jobs:
             Gemfile.lock
             Makefile
       - name: Setup env
-        uses: ruby/setup-ruby@v1.345.0
+        uses: ruby/setup-ruby@145243922b4465b78e04dd66294782c7de45901f # v1.345.0
         with:
           bundler-cache: true
       - name: Bundle install
@@ -69,7 +75,7 @@ jobs:
           bundle config set --local path 'vendor/bundle'
           bundle install --quiet
       - name: Download site artifact
-        uses: actions/download-artifact@v8
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
           name: ctreffs.de
           path: _site
@@ -83,14 +89,14 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Install SSH Key
-        uses: shimataro/ssh-key-action@v2.8.1
+        uses: shimataro/ssh-key-action@87a8f067114a8ce263df83e9ed5c849953548bc3 # v2.8.1
         with:
           key: ${{ secrets.DEPLOY_KEY }}
           name: ${{ secrets.DEPLOY_KEY_NAME }}
           known_hosts: ${{ secrets.DEPLOY_KNOWN_HOSTS }}
           if_key_exists: fail
       - name: Download site artifact
-        uses: actions/download-artifact@v8
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
           name: ctreffs.de
           path: _site

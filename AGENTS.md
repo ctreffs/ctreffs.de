@@ -7,7 +7,7 @@ A Jekyll-based static website for **https://ctreffs.de**: one landing page with 
 - **Technologies:** Jekyll 4.4.x (Ruby), Bootstrap 5.3 (Sass, CSS only), Font Awesome Free, HTMLProofer.
 - **Architecture:** `index.md` uses the `home` layout, which extends `base` (`_layouts/`). No includes, no JavaScript.
 - **Styling:** `assets/css/style.scss` → `_sass/_base.scss` (theme overrides and site rules) → `_sass/_bootstrap-subset.scss` (the Bootstrap parts in use). Vendored Bootstrap SCSS resides in `_sass/bootstrap/`.
-- **Assets:** Font Awesome in `assets/css/fa-free.min.css` and `assets/webfonts/`. The profile photo is loaded from Gravatar (`profile_picture` in `_config.yml`).
+- **Assets:** Font Awesome in `assets/css/fa-free.min.css` and `assets/webfonts/`. The profile photo is self-hosted at `assets/images/profile.jpg` (`profile_picture` in `_config.yml`); do not load third-party resources (privacy, and the CSP in `.htaccess` blocks them).
 
 ## Makefile Workflows
 
@@ -32,7 +32,8 @@ Use the `Makefile` targets for setup, dependencies, building, checking and servi
 - `make serve`: Clean generated output and start the Jekyll development server.
 - `make build`: Clean generated output and build the Jekyll site.
 - `make doctor`: Set the local Bundler path and run Jekyll's diagnostic checks.
-- `make check`: Install project gems and run HTMLProofer (HTTPS enforced) against `_site/`; build the site first.
+- `make check`: Install project gems and run HTMLProofer against `_site/` without external links (used by CI); build the site first.
+- `make check-links`: Same, plus all external links with HTTPS enforced. Run on demand; external hosts rate-limit.
 
 ## Development Conventions
 
@@ -50,6 +51,7 @@ Use the `Makefile` targets for setup, dependencies, building, checking and servi
 - `.github/workflows/ci.yml` (Ubuntu): `build` (`make doctor`, `make build`, upload `_site` including `.htaccess`) → `test` (`make check`) → `publish`.
 - `publish` runs only when a GitHub release is published and rsyncs `_site/` with `--delete` to the host over SSH using the `DEPLOY_*` secrets. Publishing a release is a production deploy; ask first.
 - `main` is protected: `build` and `test` must pass.
+- Workflow token is read-only; actions are pinned to commit SHAs (Renovate updates the digests; `shimataro/ssh-key-action`, which receives the deploy key, is never automerged).
 - Dependencies are updated by Renovate (`.github/renovate.json`, dashboard issue in GitHub).
 
 ## Key Files
@@ -60,5 +62,5 @@ Use the `Makefile` targets for setup, dependencies, building, checking and servi
 - `_sass/_base.scss`, `_sass/_bootstrap-subset.scss`: Site styles and Bootstrap selection.
 - `Makefile`: Setup, build, serve and check tasks.
 - `Gemfile` / `Gemfile.lock` / `.ruby-version`: Ruby dependency definitions (lockfile platforms: `arm64-darwin`, `x86_64-linux`, `ruby`).
-- `.htaccess`: HTTPS and non-www redirects, caching, security headers for the Apache host.
+- `.htaccess`: HTTPS and non-www redirects, caching, security headers (CSP allows only same-origin resources) for the Apache host.
 - `.github/workflows/ci.yml`, `.github/renovate.json`: CI/CD and dependency updates.

@@ -19,7 +19,8 @@ make setup-env   # first time: rbenv, Ruby, bundler, gems
 make install     # install gems into vendor/bundle
 make serve       # dev server at http://localhost:4000
 make build       # generate the site into _site/
-make check       # validate links and HTML (after build)
+make check       # validate HTML and internal links (after build)
+make check-links # also check external links
 ```
 
 Social links live in `_data/accounts.csv`, the landing page in `_layouts/home.html`.

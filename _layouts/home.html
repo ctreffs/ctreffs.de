@@ -7,7 +7,7 @@ layout: base
     <div class="col-12 col-md-8 offset-md-2 col-lg-6 offset-lg-3 text-center">
       <img
         class="img-fluid img-thumbnail rounded-circle img-profile mb-5"
-        src="{{ site.profile_picture }}"
+        src="{{ site.profile_picture | relative_url }}"
         alt="{{ site.author.name }}"
       />
       <h1 class="mb-3">Hello, I'm {{ site.author.name }}</h1>
