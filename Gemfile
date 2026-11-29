@@ -20,5 +20,5 @@ end
 
 gem "bootstrap", "~> 5.3"
 gem "html-proofer", "~>5"
-gem "http_parser.rb", "~> 0.6.0", :platforms => [:jruby]
+gem "http_parser.rb", "~> 0.8.0", :platforms => [:jruby]
 gem "logger"
