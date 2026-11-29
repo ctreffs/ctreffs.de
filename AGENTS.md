@@ -35,7 +35,7 @@ Restart `make serve` after editing `_config.yml`; it is not reloaded.
 ## CI / Deploy
 
 `.github/workflows/ci.yml`: build (`make doctor`, `make build`) → test (`make check`) → publish.
-Publish runs only on a published GitHub release or a PR labeled `release`, and rsyncs `_site/` with `--delete` to the host over SSH (`DEPLOY_*` secrets). Treat both triggers as production deploys.
+Publish runs only on a published GitHub release and rsyncs `_site/` with `--delete` to the host over SSH (`DEPLOY_*` secrets). A release is a production deploy.
 
 ## Notes
 
