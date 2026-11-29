@@ -1,0 +1,56 @@
+==================================================================
+https://keybase.io/ctreffs
+--------------------------------------------------------------------
+
+I hereby claim:
+
+  * I am an admin of https://ctreffs.de
+  * I am ctreffs (https://keybase.io/ctreffs) on keybase.
+  * I have a public key ASAJ3TaFSxprW0Q4Q-Fz_74myNro5TgdNACMxd64Zlq6SQo
+
+To do so, I am signing this object:
+
+{
+  "body": {
+    "key": {
+      "eldest_kid": "0120819b3a2c6c6932dd823044ad50c3bd589f0a775ede6a5b5014bcae9c0488d4ff0a",
+      "host": "keybase.io",
+      "kid": "012009dd36854b1a6b5b443843e173ffbe26c8dae8e5381d34008cc5deb8665aba490a",
+      "uid": "44deb92f622c8dafd0efbc079fe5c319",
+      "username": "ctreffs"
+    },
+    "merkle_root": {
+      "ctime": 1572363066,
+      "hash": "1c803ab73d3326b66ccd87f6c1e0de413c60867d9165f688395d8c86e89cf03713febb66eb5c2f1fe8bbf95460385257665a75a44fc341347d07d54265bf9be7",
+      "hash_meta": "8ff056887f55a563901900ec8c81998335108cb6e022e33b4fbadf430eb13ca2",
+      "seqno": 8491611
+    },
+    "service": {
+      "entropy": "HMYr10TgnmvQDJXyq6UCbOa3",
+      "hostname": "ctreffs.de",
+      "protocol": "https:"
+    },
+    "type": "web_service_binding",
+    "version": 2
+  },
+  "client": {
+    "name": "keybase.io go client",
+    "version": "4.7.2"
+  },
+  "ctime": 1572363074,
+  "expire_in": 504576000,
+  "prev": "dbf2147d58b25377f7b51b8e0afe87f95c391e0394b2b82482fa2906b6772a2f",
+  "seqno": 35,
+  "tag": "signature"
+}
+
+which yields the signature:
+
+hKRib2R5hqhkZXRhY2hlZMOpaGFzaF90eXBlCqNrZXnEIwEgCd02hUsaa1tEOEPhc/++Jsja6OU4HTQAjMXeuGZaukkKp3BheWxvYWTESpcCI8Qg2/IUfViyU3f3tRuOCv6H+Vw5HgOUsrgkgvopBrZ3Ki/EIOpUAtBDhUCLggCTSkMoIqSml+0+DkVcgxPAR6OwZ8WFAgHCo3NpZ8RA6R9uXGvW1Z6gsZNwmre+zIzX+amDXD1W1puD/JsXfgK5Yo35zrvo20NxHqscmcfbeRyW+Dy64nqyWVv7U/2vBahzaWdfdHlwZSCkaGFzaIKkdHlwZQildmFsdWXEIBaA3HPIJPJxbd4TJ/Vxb8VAquNtVKz3+MykA70BAgDLo3RhZ80CAqd2ZXJzaW9uAQ==
+
+And finally, I am proving ownership of this host by posting or
+appending to this document.
+
+View my publicly-auditable identity here: https://keybase.io/ctreffs
+
+==================================================================
