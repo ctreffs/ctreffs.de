@@ -28,6 +28,7 @@ Restart `make serve` after editing `_config.yml`; it is not reloaded.
 - `assets/css/style.scss` imports `_sass/_base.scss`, `_sass/_animations.scss` and Bootstrap from `_sass/bootstrap/`.
 - Bootstrap SCSS/JS and Popper are **vendored copies** from the `bootstrap` gem (`make setup-bootstrap`). Do not edit them by hand; re-run the target after a gem update.
 - Font Awesome Free: `assets/css/fa-free.min.css` + `assets/webfonts/`.
+- `.github/renovate.json`: Renovate config (same as `dailygrind-2024`).
 - `.htaccess`: HTTPS/non-www redirects, caching, security headers for the Apache host.
 - `_posts/`, `_drafts/`: Jekyll defaults; CI deletes `_site/posts` before deploy.
 
@@ -40,5 +41,4 @@ Publish runs only on a published GitHub release or a PR labeled `release`, and r
 
 - `_layouts/home.html` uses `site.author.name`, which `_config.yml` does not define yet (renders empty).
 - The live site is an older build (`/assets/main.css`, `lang="en"`) than this source; deploying changes the page.
-- `Gemfile.lock` is tracked even though `.gitignore` lists it; keep it committed.
 - Keep changes small; verify with `make build && make check` before proposing a deploy.

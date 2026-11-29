@@ -36,6 +36,7 @@ github_username:  ctreffs
 # Build settings
 plugins:
   - jekyll-feed
+  - jekyll-sitemap
 
 profile_picture: https://secure.gravatar.com/avatar/6019de0fa6a933ee5282e1d623afd991?s=400
 
@@ -58,7 +59,9 @@ exclude:
   - Makefile
   - node_modules/
   - README.md
-  - renovate.json
+  - AGENTS.md
+  - PROJECT.md
+  - graft/
   - vendor/bundle/
   - vendor/cache/
   - vendor/gems/

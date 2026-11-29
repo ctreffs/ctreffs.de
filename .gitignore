@@ -1,12 +1,12 @@
 _keep_local
 _site
+.bundle
 .DS_Store
 .jekyll-cache
 .jekyll-metadata
 .sass-cache
 *.gem
-Gemfile.lock
-vendor
+/vendor
 Icon.*
 
 # graft's local graph cache — regenerable, not committed (run `graft build`).
