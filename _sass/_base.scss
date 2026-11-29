@@ -1,172 +1,20 @@
-// https://getbootstrap.com/docs/5.3/customize/sass/
-// Configuration
-// 1. Include functions first (so you can manipulate colors, SVGs, calc, etc)
-@import "bootstrap/bootstrap/functions";
+@use "sass:color";
 
-// 2. Include any default variable overrides here
-// Default variable overrides
+// Color theme: https://color.adobe.com/ctreffs.de-color-theme-a7d778dd-f27e-4995-9520-dda759892e62/
+$link-color: #17a2b8;
 
-/* Color Theme Swatches in HSLA */
-/* https://color.adobe.com/ctreffs.de-color-theme-a7d778dd-f27e-4995-9520-dda759892e62/ */
+@use "bootstrap-subset" with (
+  $body-bg: #141d26,
+  $body-color: #ffffff,
+  $thumbnail-bg: #fff,
+  $primary: #1DA1F2,
+  $secondary: #8899a6,
+  $link-color: $link-color,
+  $link-decoration: none,
+  $link-hover-color: color.adjust($link-color, $lightness: -20%),
+  $link-hover-decoration: none
+);
 
-$body-bg:    #141d26;
-$body-color: #ffffff;
-$thumbnail-bg: #fff;
-
-$primary:           #1DA1F2;
-$secondary:         #8899a6;
-$link-color:              #17a2b8; //#1DA1F2; 
-$link-decoration:           none;
-$link-hover-color:          darken($link-color, 20%);
-$link-hover-decoration:     none;
-
-// TODO: font-family: "Gotham Book", "Avenir Next", "Helvetica Neue", Arial, sans-serif;
-
-// 3. Include remainder of required Bootstrap stylesheets (including any separate color mode stylesheets)
-@import "bootstrap/bootstrap/variables";
-@import "bootstrap/bootstrap/variables-dark";
-
-// 4. Include any default map overrides here
-
-// 5. Include remainder of required parts
-@import "bootstrap/bootstrap/maps";
-@import "bootstrap/bootstrap/mixins";
-@import "bootstrap/bootstrap/utilities";
-
-// Layout & components
-@import "bootstrap/bootstrap/root";
-
-// 6. Optionally include any other parts as needed
-@import "bootstrap/bootstrap/reboot";
-@import "bootstrap/bootstrap/type";
-@import "bootstrap/bootstrap/images";
-@import "bootstrap/bootstrap/containers";
-@import "bootstrap/bootstrap/grid";
-@import "bootstrap/bootstrap/tables";
-@import "bootstrap/bootstrap/forms";
-@import "bootstrap/bootstrap/buttons";
-@import "bootstrap/bootstrap/transitions";
-// @import "bootstrap/bootstrap/dropdown";
-// @import "bootstrap/bootstrap/button-group";
-@import "bootstrap/bootstrap/nav";
-@import "bootstrap/bootstrap/navbar";
-@import "bootstrap/bootstrap/card";
-@import "bootstrap/bootstrap/accordion";
-// @import "bootstrap/bootstrap/breadcrumb";
-// @import "bootstrap/bootstrap/pagination";
-@import "bootstrap/bootstrap/badge";
-// @import "bootstrap/bootstrap/alert";
-// @import "bootstrap/bootstrap/progress";
-@import "bootstrap/bootstrap/list-group";
-@import "bootstrap/bootstrap/close";
-// @import "bootstrap/bootstrap/toasts";
-// @import "bootstrap/bootstrap/modal";
-// @import "bootstrap/bootstrap/tooltip";
-// @import "bootstrap/bootstrap/popover";
-@import "bootstrap/bootstrap/carousel";
-// @import "bootstrap/bootstrap/spinners";
-// @import "bootstrap/bootstrap/offcanvas";
-// @import "bootstrap/bootstrap/placeholders";
-
-// Helpers
-@import "bootstrap/bootstrap/helpers";
-
-// 7. Include utilities API last to generate classes based on the Sass map in `_utilities.scss`
-// Utilities
-@import "bootstrap/bootstrap/utilities/api";
-
-nav.navbar-solid {
-  background-color: $body-bg-dark;
-}
-
-#carouselHero .carousel-item img {
-  object-fit: cover;
-  object-position: center;
-  height: 820px;
-  aspect-ratio: 1/1;
-  overflow: hidden;
-}
-
-#carouselHero .carousel-caption {
-  height: 90%;
-}
-
-.btn-circle {
-  aspect-ratio: 1 / 1;
-  max-height: 6rem;
-  max-width: 6rem;
-  border-radius: 50%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 3.5rem;
-}
-
-.table > :not(caption) > * > * {
-  background-color: #00000000;
-}
-
-iframe.music-player {
-  border-radius: 16px;
-  height: 360px;
-  max-width: 450px;
-}
-
-img.album {
-  max-height: 450px;
-  aspect-ratio: 1/1;
-}
-
-
-.yt-video {
-  width: 528px;
-  height: 297px;
-  aspect-ratio: 16/9;
-}
-
-@media (max-width: 1200px) {
-  .yt-video {
-    width: 400px;
-    height: 252px;
-  }  
-}
-
-@media (max-width: 980px) {
-  .yt-video {
-    width: 640px;
-    height: 360px;
-  }  
-}
-
-@media (max-width: 760px) {
-  .yt-video {
-    width: 528px;
-    height: 297px;
-  }
-}
-
-@media (max-width: 560px) {
-  .yt-video {
-    width: 400px;
-    height: 252px;
-  }
-}
-
-@media (max-width: 460px) {
-  .yt-video {
-    width: 320px;
-    height: 180px;
-  }
-}
-
-.cc-window.cc-banner {
-  background-color: $body-bg-dark;
-  color: $body-color-dark;
-}
-
-.cc-link {
-  color: $primary !important;
-}
 // Landing page (values match the previously deployed site)
 .img-profile {
   width: 11rem;

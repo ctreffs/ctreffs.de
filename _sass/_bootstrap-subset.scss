@@ -1,0 +1,16 @@
+// Only the Bootstrap parts the site uses (https://getbootstrap.com/docs/5.3/customize/sass/).
+// shortcut: Bootstrap 5.3 only supports @import; switch to @use with Bootstrap 6 (Dart Sass 3 removes @import).
+@import "bootstrap/bootstrap/functions";
+@import "bootstrap/bootstrap/variables";
+@import "bootstrap/bootstrap/variables-dark";
+@import "bootstrap/bootstrap/maps";
+@import "bootstrap/bootstrap/mixins";
+@import "bootstrap/bootstrap/utilities";
+@import "bootstrap/bootstrap/root";
+@import "bootstrap/bootstrap/reboot";
+@import "bootstrap/bootstrap/type";
+@import "bootstrap/bootstrap/images";
+@import "bootstrap/bootstrap/containers";
+@import "bootstrap/bootstrap/grid";
+@import "bootstrap/bootstrap/buttons";
+@import "bootstrap/bootstrap/utilities/api";

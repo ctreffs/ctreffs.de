@@ -23,7 +23,7 @@ make check       # validate links and HTML (after build)
 ```
 
 Social links live in `_data/accounts.csv`, the landing page in `_layouts/home.html`.
-After a Bootstrap gem update, run `make setup-bootstrap` to refresh the vendored Sass/JS.
+After a Bootstrap gem update, run `make setup-bootstrap` to refresh the vendored Sass.
 
 ## Deployment
 

@@ -63,7 +63,6 @@ exclude:
   - AGENTS.md
   - PROJECT.md
   - graft/
-  - assets/js/
   - vendor/bundle/
   - vendor/cache/
   - vendor/gems/

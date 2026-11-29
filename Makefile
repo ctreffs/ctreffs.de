@@ -1,7 +1,6 @@
 INSTALLED_RUBY_VERSION := $(shell rbenv version 2>/dev/null | awk '{print $$1}')
 REQUIRED_RUBY_VERSION := $(shell cat .ruby-version)
-BOOTSTRAP_PATH := $(shell bundle info bootstrap | grep "Path:" | awk '{print $$2}')
-POPPER_PATH := $(shell bundle info popper | grep "Path:" | awk '{print $$2}')
+BOOTSTRAP_PATH = $(shell bundle info bootstrap | grep "Path:" | awk '{print $$2}')
 
 .PHONY: set-local-path
 set-local-path:
@@ -37,12 +36,6 @@ install: set-local-path
 setup-bootstrap:
 	mkdir -p _sass/bootstrap
 	cp -r ${BOOTSTRAP_PATH}/assets/stylesheets/* _sass/bootstrap/
-
-	mkdir -p assets/js/bootstrap
-	cp -r ${BOOTSTRAP_PATH}/assets/javascripts/* assets/js/bootstrap/
-
-	mkdir -p assets/js/popper
-	cp -r ${POPPER_PATH}/assets/javascripts/* assets/js/popper/
 
 .PHONY: update
 update:
