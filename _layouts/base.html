@@ -1,15 +1,18 @@
 <!DOCTYPE html>
-<html lang="{{ page.lang | default: site.lang | default: "de" }}">
-
+<html lang="{{ page.lang | default: site.lang | default: "en" }}">
   <head>
-  <title>{{ site.title }}</title>
-      <link rel="stylesheet" href="{{ "/assets/css/fa-free.min.css" | relative_url }}">
-      <link rel="stylesheet" href="{{ "/assets/css/style.css" | relative_url }}">
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="{{ page.description | default: site.description }}">
+    <title>{{ site.title }}</title>
+    <link rel="canonical" href="{{ page.url | replace: 'index.html', '' | absolute_url }}">
+    <link rel="stylesheet" href="{{ "/assets/css/fa-free.min.css" | relative_url }}">
+    <link rel="stylesheet" href="{{ "/assets/css/style.css" | relative_url }}">
+    {%- feed_meta %}
   </head>
   <body>
-        {{ content }}
+    {{ content }}
   </body>
-  <script src="{{ "/assets/js/bootstrap/bootstrap.min.js" | relative_url }}"></script>
+</html>
 {%- assign build = site.data.build %}
 <!-- Last generated: {{ site.time | date: "%Y-%m-%d %H:%M:%S %Z" }}{% if build %} | {% if build.ref_type == "tag" %}release {{ build.ref }}{% else %}{{ build.ref }}{% endif %} @ {{ build.sha | slice: 0, 7 }} (run {{ build.run_id }}){% endif %} -->
-</html>

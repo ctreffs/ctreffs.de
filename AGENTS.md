@@ -30,7 +30,7 @@ Restart `make serve` after editing `_config.yml`; it is not reloaded.
 - Font Awesome Free: `assets/css/fa-free.min.css` + `assets/webfonts/`.
 - `.github/renovate.json`: Renovate config (same as `dailygrind-2024`).
 - `.htaccess`: HTTPS/non-www redirects, caching, security headers for the Apache host.
-- `_posts/`, `_drafts/`: Jekyll defaults; CI deletes `_site/posts` before deploy.
+- `_posts/`, `_drafts/`: empty; anything added becomes a published post.
 
 ## CI / Deploy
 
@@ -39,6 +39,5 @@ Publish runs only on a published GitHub release and rsyncs `_site/` with `--dele
 
 ## Notes
 
-- `_layouts/home.html` uses `site.author.name`, which `_config.yml` does not define yet (renders empty).
-- The live site is an older build (`/assets/main.css`, `lang="en"`) than this source; deploying changes the page.
+- `_keep_local/reference/`: screenshots of the deployed site (not committed); keep local renders visually identical.
 - Keep changes small; verify with `make build && make check` before proposing a deploy.

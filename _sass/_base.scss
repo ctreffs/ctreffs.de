@@ -11,6 +11,7 @@
 
 $body-bg:    #141d26;
 $body-color: #ffffff;
+$thumbnail-bg: #fff;
 
 $primary:           #1DA1F2;
 $secondary:         #8899a6;
@@ -165,4 +166,19 @@ img.album {
 
 .cc-link {
   color: $primary !important;
+}
+// Landing page (values match the previously deployed site)
+.img-profile {
+  width: 11rem;
+}
+
+.social-links > .list-inline-item > a {
+  font-size: 2rem;
+  padding-left: 0.4rem;
+  padding-right: 0.4rem;
+  color: #fff;
+}
+
+.btn.btn-lg.btn-outline-info {
+  border-radius: 2rem;
 }

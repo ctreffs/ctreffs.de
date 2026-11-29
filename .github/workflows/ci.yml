@@ -18,7 +18,7 @@ on:
 
 jobs:
   build:
-    runs-on: macos-latest
+    runs-on: ubuntu-latest
 
     steps:
       - name: Checkout
@@ -40,17 +40,16 @@ jobs:
           jq -n --arg ref "$GITHUB_REF_NAME" --arg type "$GITHUB_REF_TYPE" --arg sha "$GITHUB_SHA" --arg run "$GITHUB_RUN_ID" \
             '{ref: $ref, ref_type: $type, sha: $sha, run_id: $run}' > _data/build.json
           make build
-          # remove posts folder
-          rm -rdf _site/posts
       - name: Upload a Build Artifact
         uses: actions/upload-artifact@v7
         with:
           name: ctreffs.de
-          path: _site/*
+          path: _site
+          include-hidden-files: true
           retention-days: 3
   test:
     needs: build
-    runs-on: macos-latest
+    runs-on: ubuntu-latest
     steps:
       - name: Checkout ruby version
         uses: actions/checkout@v7
@@ -81,7 +80,7 @@ jobs:
   publish:
     if: ${{ success() && github.event.release }}
     needs: [build, test]
-    runs-on: macos-latest
+    runs-on: ubuntu-latest
     steps:
       - name: Install SSH Key
         uses: shimataro/ssh-key-action@v2.8.1
@@ -97,4 +96,4 @@ jobs:
           path: _site
       - name: Publish
         run: |
-          rsync -crvzh --progress -e 'ssh -p ${{ secrets.DEPLOY_PORT }} -i ~/.ssh/${{ secrets.DEPLOY_KEY_NAME }}' --delete-during _site/* ${{ secrets.DEPLOY_USER }}@${{ secrets.DEPLOY_HOST }}:${{ secrets.DEPLOY_PATH }}
+          rsync -crvzh --progress -e 'ssh -p ${{ secrets.DEPLOY_PORT }} -i ~/.ssh/${{ secrets.DEPLOY_KEY_NAME }}' --delete-during _site/ ${{ secrets.DEPLOY_USER }}@${{ secrets.DEPLOY_HOST }}:${{ secrets.DEPLOY_PATH }}
