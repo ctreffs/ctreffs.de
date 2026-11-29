@@ -48,7 +48,7 @@ Use the `Makefile` targets for setup, dependencies, building, checking and servi
 ## CI / Deployment
 
 - `.github/workflows/ci.yml` (Ubuntu): `build` (`make doctor`, `make build`, upload `_site` including `.htaccess`) → `test` (`make check`) → `publish`.
-- `publish` runs only when a GitHub release is published and rsyncs `_site/` with `--delete` (except `/nefs/`, an unrelated server folder) to the host over SSH using the `DEPLOY_*` secrets. Publishing a release is a production deploy; ask first.
+- `publish` runs only when a GitHub release is published and rsyncs `_site/` with `--delete` to the host over SSH using the `DEPLOY_*` secrets. Publishing a release is a production deploy; ask first.
 - `main` is protected: `build` and `test` must pass.
 - Dependencies are updated by Renovate (`.github/renovate.json`, dashboard issue in GitHub).
 
